@@ -32,6 +32,23 @@ AGI4US 的 Codex 插件与技能集合。结构对齐 `AGI4US/openai-plugins`：
 |---|---|---|---|
 | `camoufox-cli` | `camoufox-cli` | 用 Camoufox（Firefox 反检测内核）驱动 playwright-cli，抓强反爬站点 | `camoufox` 0.5.9、`@playwright/cli@0.1.22`（锁版本）、`maxminddb` + geoip mmdb |
 
+### camoufox-cli 自带脚本
+
+| 脚本 | 作用 |
+|---|---|
+| `scripts/cfox` | 主入口：`up / down / status` + 透传 playwright-cli 命令 + ref 别名重写 |
+| `scripts/cfox_serve.py` | 调 `camoufox.server.launch_server()`，打印 ws 地址 |
+| `scripts/cfox_refs.py` | aria 快照 → ref 别名表，失效时按 role+name 语义重定位 |
+| `scripts/xhs/xhs_login.py` | 小红书扫码登录，成功后有 `storage_state` 落盘 |
+| `scripts/xhs/xhs_use.sh` | 生成 `load_state.js` → up → goto → 注入 Cookie → reload → 回读登录判定 |
+| `scripts/xhs/make_load_state.py` | `storage_state` → `load_state.js` 的转换器 |
+| `scripts/xhs/xhs_open.py` | 独立进程打开页面并注入登录态（不走 cfox） |
+| `scripts/xhs/xhs_state_from_profile.py` | 从 Firefox profile 的 `cookies.sqlite` 还原登录态 |
+| `scripts/xhs/xhs_qr.py` | 把 `qr_live.txt` 里的二维码渲染成可扫码 PNG |
+
+> 仓库**不含**任何真实 Cookie、`storage_state` 或 `load_state.js`。登录态一律本地生成，
+> `.gitignore` 已排除 `storage_state*.json`。
+
 ## 安装
 
 **方式一：装插件**（推荐，能用上 marketplace 元数据）

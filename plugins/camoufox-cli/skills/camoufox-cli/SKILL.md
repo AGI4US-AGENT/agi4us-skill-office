@@ -45,6 +45,7 @@ ln -sf "$SKILL_DIR/scripts/cfox" ~/.local/bin/cfox
 | `CFOX_PYTHON` | `$CFOX_ROOT/.venv/bin/python` | 装了 `camoufox` 的 Python |
 | `CFOX_PLAYWRIGHT_BIN` | `$CFOX_ROOT/node_modules/.bin/playwright-cli` | 锁定版本的那个 CLI |
 | `CFOX_HOME` | root 下为 `/root`，否则 `$HOME` | 传给 Firefox 的 `HOME`，必须属于当前用户 |
+| `XHS_STATE_DIR` | `$CFOX_ROOT/.cfox` | 登录态、二维码、日志的存放目录（不随仓库分发） |
 
 ## 用法
 
@@ -128,6 +129,48 @@ cfox up                    # 重新拉起
 cat $CFOX_STATE/server.log # 看启动失败原因
 cfox list                  # 确认 session 状态
 ```
+
+## 带登录态的会话（小红书已验证）
+
+扫码登录用独立的 `scripts/xhs/xhs_login.py`（自带浏览器，不占 cfox），成功后落盘
+`storage_state`。复用登录态时**不要**用 `cfox state-load`，它和
+`new_context(storage_state=…)` 都会踩 camoufox 的
+`bypassServiceWorker` schema 错，统一改成 cookie 注入：
+
+```bash
+export CFOX_ROOT=$PWD
+export XHS_STATE_DIR=$PWD/.cfox
+scripts/xhs/xhs_use.sh                    # 生成 load_state.js → up → goto → run-code → reload → 回读
+scripts/cfox run-code --filename=$XHS_STATE_DIR/load_state.js   # 或手工只注入
+```
+
+`load_state.js` **不在仓库里**，由 `scripts/xhs/make_load_state.py` 从
+`xhs_state.json` 现场生成 —— 仓库只放生成器，不放任何真实 Cookie。
+
+独立进程路径（不开 cfox）：`python scripts/xhs/xhs_open.py <url> --shot out.png`
+
+判定登录成功的**唯一可靠信号**是侧边栏出现
+`a[href*="/user/profile/"]`（页面自身 `/api/sns/web/v2/user/me` 返回 200
+同义）。以下三个都是伪信号：
+
+| 伪信号 | 真相 |
+|---|---|
+| 出现 `web_session` cookie | 游客也会下发 `0300…` 的 web_session |
+| `/user/selfinfo` 返回 200 | 该接口对游客/手工 fetch 恒 500（缺 x-s 签名） |
+| `window.__INITIAL_STATE__.user.loggedIn` | 当前版本该对象为空，永远 falsy |
+
+二维码画在 canvas 上，`canvas_noise` 会把图毁成竖条纹，登录时
+`xhs_login.py` 已用 `canvas_noise=False, i_know_what_im_doing=True`；
+二维码过期时 `touch $XHS_STATE_DIR/refresh.flag` 触发刷新并重新发图。
+
+兜底：登录器没来得及落盘就从 Firefox 临时 profile 的 `cookies.sqlite`
+还原（该构建 cookie 明文存储）：
+
+```bash
+python scripts/xhs/xhs_state_from_profile.py <profile>/cookies.sqlite $XHS_STATE_DIR/xhs_state.json
+```
+
+二维码转成可扫码的大图：`python scripts/xhs/xhs_qr.py $XHS_STATE_DIR/qr_live.txt ./qr_out`
 
 ## 需要真实 canvas 像素时
 
