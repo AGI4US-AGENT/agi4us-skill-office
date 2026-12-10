@@ -100,7 +100,7 @@ $EDITOR plugins/$NEW/skills/$NEW/agents/openai.yaml
 | 禁止 | 替代写法 |
 |---|---|
 | 内部绝对路径（工作区、缓存、venv） | `$SKILL_DIR`、`$CFOX_ROOT` 这类变量 + 默认值说明 |
-| 账号、Cookie、令牌、扫码登录态、storage_state | 只写「需要登录态时自行注入 Cookie」，不给具体流程与脚本 |
+| 真实 Cookie 值、令牌、`storage_state`、`load_state.js` | 方法、流程、生成脚本可以进仓库；凭据由使用者本地生成，落进 `.gitignore` |
 | 内网域名、端口、主机名 | `example.com` 或省略 |
 | 真实业务数据、用户数据、病历、日志 | 构造的最小示例 |
 | 未验证的性能数字（如某个缓存目录 700 MB） | 量级描述，或注明测量条件 |
