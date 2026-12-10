@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# cfox — playwright-cli driven by the Camoufox kernel
+# usage: cfox up | down | status | <playwright-cli args...>
+set -uo pipefail
+
+# 所有路径都可由环境变量覆盖，默认按「当前工作目录即项目根」推断。
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="${CFOX_ROOT:-$PWD}"
+STATE="${CFOX_STATE:-$ROOT/.cfox}"
+BIN="${CFOX_PLAYWRIGHT_BIN:-$ROOT/node_modules/.bin/playwright-cli}"
+PY="${CFOX_PYTHON:-$ROOT/.venv/bin/python}"
+REF="$SCRIPT_DIR/cfox_refs.py"
+
+# Firefox 拒绝在「HOME 不属于当前用户」的情况下启动。以 root 运行时
+# 必须把 HOME 指到一个 root 拥有的目录（默认 /root）。
+if [ -n "${CFOX_HOME:-}" ]; then
+  RUN_HOME="$CFOX_HOME"
+elif [ "$(id -u)" = "0" ]; then
+  RUN_HOME=/root
+else
+  RUN_HOME="$HOME"
+fi
+
+mkdir -p "$STATE"
+export PATH="$ROOT/node_modules/.bin:$PATH"
+export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$ROOT/.cache/ms-playwright}"
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+
+clean_state() { find "$STATE" -maxdepth 1 -type f \( -name ws -o -name pid -o -name refs.json \) -delete; }
+
+is_up() {
+  [ -s "$STATE/ws" ] || return 1
+  [ -s "$STATE/pid" ] || return 1
+  kill -0 "$(cat "$STATE/pid")" 2>/dev/null || return 1
+}
+
+start_server() {
+  clean_state
+  ( cd "$ROOT" && HOME="$RUN_HOME" nohup "$PY" "$SCRIPT_DIR/cfox_serve.py" > "$STATE/server.log" 2>&1 & echo $! > "$STATE/pid" )
+  for _ in $(seq 1 120); do
+    grep -q 'ws://' "$STATE/server.log" 2>/dev/null && break
+    sleep 0.5
+  done
+  grep -o 'ws://[^ ]*' "$STATE/server.log" | tail -1 | tr -d '\033' | tr -d '\r' > "$STATE/ws"
+  [ -s "$STATE/ws" ] || { echo "server failed, see $STATE/server.log" >&2; exit 1; }
+}
+
+attach() {
+  "$BIN" list 2>/dev/null | grep -q 'status: open' || "$BIN" attach --endpoint "$(cat "$STATE/ws")" >/dev/null
+}
+
+cmd="$1"
+[ -z "$cmd" ] && cmd=help
+case "$cmd" in
+  up)     start_server; attach; echo "camoufox kernel up: $(cat "$STATE/ws")";;
+  down)   "$BIN" close >/dev/null 2>&1 || true
+          for p in $(ps -eo pid=,comm=,args= | awk '$2 ~ /^python/ && /cfox_serve\.py/ {print $1}'); do
+            kill "$p" 2>/dev/null || true
+          done
+          clean_state; echo "stopped";;
+  status) is_up && echo "up: $(cat "$STATE/ws")" || echo "down";;
+  *)
+    is_up || start_server
+    attach
+    args=()
+    for a in "$@"; do
+      case "$a" in
+        @e[0-9]*)
+          real=$("$PY" "$REF" alias "$STATE/refs.json" "${a#@}" 2>/dev/null)
+          if [ -n "$real" ]; then args+=("$real"); else args+=("${a#@}"); fi;;
+        *) args+=("$a");;
+      esac
+    done
+
+    out=$("$BIN" "${args[@]}" 2>&1); rc=$?
+    printf '%s\n' "$out"
+
+    if [ "$cmd" = "snapshot" ]; then
+      printf '%s\n' "$out" | "$PY" "$REF" parse "$STATE/refs.json" || true
+    fi
+
+    if printf '%s' "$out" | grep -q "not found in the current page snapshot"; then
+      bad=$(printf '%s' "$out" | grep -o "Ref [A-Za-z0-9]* not found" | head -1 | awk '{print $2}')
+      sel=$("$PY" "$REF" resolve "$STATE/refs.json" "$bad" 2>/dev/null)
+      if [ -n "$sel" ]; then
+        echo "cfox: ref $bad 已失效，按语义重定位 -> $sel" >&2
+        newargs=()
+        for a in "${args[@]}"; do
+          if [ "$a" = "$bad" ]; then newargs+=("$sel"); else newargs+=("$a"); fi
+        done
+        exec "$BIN" "${newargs[@]}"
+      fi
+      echo "cfox: ref $bad 失效且无别名记录，请重新 snapshot" >&2
+    fi
+    exit $rc;;
+esac
+

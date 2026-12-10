@@ -1,0 +1,35 @@
+{
+  "name": "camoufox-cli",
+  "version": "0.1.0",
+  "description": "用 Camoufox（Firefox 反检测内核）驱动 playwright-cli，给代码代理补上 goto/click/snapshot 这类交互能力。",
+  "author": {
+    "name": "AGI4US",
+    "url": "https://agi4us.com"
+  },
+  "homepage": "https://gitea.type-typical.com:3433/AGI4US/agi4us-skill-office",
+  "repository": "https://gitea.type-typical.com:3433/AGI4US/agi4us-skill-office",
+  "license": "MIT",
+  "keywords": [
+    "browser-automation",
+    "camoufox",
+    "playwright",
+    "firefox",
+    "anti-bot"
+  ],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "Camoufox CLI",
+    "shortDescription": "Firefox 指纹的浏览器自动化交互层",
+    "longDescription": "Camoufox 只提供 Firefox 反检测内核和 Playwright server，没有交互命令。本插件把 server 与 playwright-cli 的 attach 串起来，提供 goto / snapshot / fill / press / eval / screenshot 等命令，并带一层 ref 别名表：snapshot 后可用 @e13 这种短别名，ref 失效时按 role+name 语义重定位。内置版本锁规则，避免 Playwright 协议 minor 不匹配导致的 428 错误。",
+    "developerName": "AGI4US",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://agi4us.com",
+    "defaultPrompt": [
+      "用 cfox 打开这个页面并 snapshot 出可点击元素",
+      "帮我在这个强反爬站点上取回页面正文"
+    ]
+  }
+}

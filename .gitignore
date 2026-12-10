@@ -1,0 +1,12 @@
+.DS_Store
+*.log
+.cfox/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.pem
+storage_state*.json
+.playwright-cli/
+*.yml.tmp

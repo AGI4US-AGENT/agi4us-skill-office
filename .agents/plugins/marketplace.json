@@ -1,0 +1,20 @@
+{
+  "name": "agi4us-skill-office",
+  "interface": {
+    "displayName": "AGI4US Skill Office"
+  },
+  "plugins": [
+    {
+      "name": "camoufox-cli",
+      "source": {
+        "source": "local",
+        "path": "./plugins/camoufox-cli"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
