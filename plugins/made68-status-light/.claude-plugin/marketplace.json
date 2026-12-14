@@ -2,7 +2,8 @@
   "name": "made68-light",
   "description": "Agent task-state monitors for keyboard RGB lighting",
   "owner": {
-    "name": "made68-status-light"
+    "name": "AGI4US",
+    "url": "https://agi4us.com"
   },
   "interface": {
     "displayName": "MADE68 Status Light"
@@ -21,7 +22,12 @@
         "made68",
         "melgeek",
         "hid"
-      ]
+      ],
+      "author": {
+        "name": "AGI4US",
+        "url": "https://agi4us.com"
+      },
+      "homepage": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office"
     }
   ]
 }

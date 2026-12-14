@@ -14,7 +14,19 @@
     "displayName": "Agent Screen Monitor",
     "shortDescription": "MSU2_MINI USB mini-screen agent dashboard",
     "longDescription": "Watches Codex, Claude Code, and Grok Build (agi4us) session logs and mirrors a 160x80 status dashboard to an MSU2_MINI programmable USB mini-screen over the vendor serial protocol. Shows which agent is running, its state (running / waiting for you / idle), today's token usage, subscription usage, and a clock screensaver when everything is idle. A SessionStart hook launches the dashboard automatically; a single-instance lock keeps one dashboard across all three tools. Includes a native 160x80 offline-album design and programming skill.",
-    "category": "Engineering"
+    "category": "Engineering",
+    "developerName": "AGI4US",
+    "websiteURL": "https://agi4us.com",
+    "capabilities": [
+      "Interactive"
+    ]
   },
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "author": {
+    "name": "AGI4US",
+    "url": "https://agi4us.com"
+  },
+  "homepage": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office",
+  "repository": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office",
+  "license": "MIT"
 }

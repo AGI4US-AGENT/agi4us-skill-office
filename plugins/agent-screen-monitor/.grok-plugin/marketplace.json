@@ -2,7 +2,8 @@
   "name": "agent-screen",
   "description": "Agent task/usage monitors for programmable USB mini-screens",
   "owner": {
-    "name": "agent-screen-monitor"
+    "name": "AGI4US",
+    "url": "https://agi4us.com"
   },
   "interface": {
     "displayName": "Agent Screen"
@@ -20,7 +21,12 @@
         "msu2",
         "dashboard",
         "usage"
-      ]
+      ],
+      "author": {
+        "name": "AGI4US",
+        "url": "https://agi4us.com"
+      },
+      "homepage": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office"
     }
   ]
 }

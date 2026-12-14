@@ -2,11 +2,31 @@
   "name": "made68-status-light",
   "version": "1.0.0",
   "description": "Mirrors agent task state to the MADE68 PRO keyboard RGB lighting over raw HID. A SessionStart hook launches the monitor whenever Codex, Claude Code, or Grok Build (agi4us) starts.",
-  "keywords": ["agent", "monitor", "keyboard", "rgb", "made68", "melgeek", "hid"],
+  "keywords": [
+    "agent",
+    "monitor",
+    "keyboard",
+    "rgb",
+    "made68",
+    "melgeek",
+    "hid"
+  ],
   "interface": {
     "displayName": "MADE68 Status Light",
     "shortDescription": "MADE68 keyboard RGB agent status light",
     "longDescription": "Watches Codex, Claude Code, and Grok Build (agi4us) session logs and mirrors agent state to the MADE68 PRO keyboard RGB lighting over raw HID: idle dim purple, running breathing cyan, waiting blinking yellow, done green flash. Colors, effects and the lit zone (whole keyboard or side plates) are configurable in ~/.made68-status-light/config.json. A SessionStart hook launches the monitor automatically; a single-instance lock keeps one monitor across all three tools.",
-    "category": "Engineering"
-  }
+    "category": "Engineering",
+    "developerName": "AGI4US",
+    "websiteURL": "https://agi4us.com",
+    "capabilities": [
+      "Interactive"
+    ]
+  },
+  "author": {
+    "name": "AGI4US",
+    "url": "https://agi4us.com"
+  },
+  "homepage": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office",
+  "repository": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office",
+  "license": "MIT"
 }

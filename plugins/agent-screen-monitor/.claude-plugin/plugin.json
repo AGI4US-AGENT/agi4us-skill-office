@@ -10,5 +10,12 @@
     "dashboard",
     "usage"
   ],
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "author": {
+    "name": "AGI4US",
+    "url": "https://agi4us.com"
+  },
+  "homepage": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office",
+  "repository": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office",
+  "license": "MIT"
 }
