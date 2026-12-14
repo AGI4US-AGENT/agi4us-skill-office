@@ -15,13 +15,15 @@ AGI4US 的 Codex 插件与技能集合。结构对齐 `AGI4US/openai-plugins`：
 .
 ├── .agents/plugins/marketplace.json          # 市场清单，新增插件必须在这里登记
 ├── plugins/
-│   └── camoufox-cli/
-│       ├── .codex-plugin/plugin.json         # 插件清单（name/version/skills 路径）
-│       └── skills/
-│           └── camoufox-cli/
-│               ├── SKILL.md                  # 技能说明（YAML frontmatter）
-│               ├── agents/openai.yaml        # 展示名与一句话简介
-│               └── scripts/                  # 可执行脚本，随技能一起分发
+│   ├── camoufox-cli/
+│   │   ├── .codex-plugin/plugin.json         # 插件清单（name/version/skills 路径）
+│   │   └── skills/
+│   │       └── camoufox-cli/
+│   │           ├── SKILL.md                  # 技能说明（YAML frontmatter）
+│   │           ├── agents/openai.yaml        # 展示名与一句话简介
+│   │           └── scripts/                  # 可执行脚本，随技能一起分发
+│   ├── made68-status-light/                  # 键盘 RGB 状态灯（.codex-plugin + hooks + scripts）
+│   └── agent-screen-monitor/                 # MSU2_MINI 小屏仪表盘（.codex-plugin + skills/msu2-album）
 ├── LICENSE
 └── README.md
 ```
@@ -31,6 +33,8 @@ AGI4US 的 Codex 插件与技能集合。结构对齐 `AGI4US/openai-plugins`：
 | 插件 | 技能 | 用途 | 关键依赖 |
 |---|---|---|---|
 | `camoufox-cli` | `camoufox-cli` | 用 Camoufox（Firefox 反检测内核）驱动 playwright-cli，抓强反爬站点 | `camoufox` 0.5.9、`@playwright/cli@0.1.22`（锁版本）、`maxminddb` + geoip mmdb |
+| `made68-status-light` | —（hooks + 监视器） | 把 MADE68 PRO 键盘 RGB 灯变成 agent 任务状态灯（Windows / Linux） | `hidapi`（Windows 自动 pip 安装；Linux 用 `python3-hid`） |
+| `agent-screen-monitor` | `msu2-album` | 把任务状态、审批提醒和用量显示到 MSU2_MINI 160×80 USB 小屏，并支持离线相册编排（Windows / Linux） | `pyserial`、`Pillow`（Windows 自动 pip 安装；Linux 用 `python3-serial`、`python3-pil`） |
 
 ### camoufox-cli 自带脚本
 
@@ -48,6 +52,18 @@ AGI4US 的 Codex 插件与技能集合。结构对齐 `AGI4US/openai-plugins`：
 
 > 仓库**不含**任何真实 Cookie、`storage_state` 或 `load_state.js`。登录态一律本地生成，
 > `.gitignore` 已排除 `storage_state*.json`。
+
+### 设备插件（Linux 首次配置）
+
+`made68-status-light` 和 `agent-screen-monitor` 同时支持 Windows 与 Linux（x86/x86_64）。
+Linux 上装完插件后各运行一次安装脚本（安装依赖并写入 udev 规则），然后重新插拔设备：
+
+```bash
+sudo plugins/made68-status-light/scripts/setup_linux.sh
+sudo plugins/agent-screen-monitor/scripts/setup_linux.sh
+```
+
+Windows 上继续使用插件内原有的 `.cmd` / `.bat` 脚本。
 
 ## 安装
 

@@ -1,0 +1,6 @@
+{
+  "name": "made68-status-light",
+  "description": "Mirrors agent task state to the MADE68 PRO keyboard RGB lighting over raw HID: idle dim purple, running breathing cyan, waiting blinking yellow, done green flash. Colors, effects and the lit zone are configurable in ~/.made68-status-light/config.json; hooks can set a state with --set-state. A SessionStart hook launches the monitor whenever Grok Build (agi4us), Claude Code, or Codex starts.",
+  "version": "1.0.0",
+  "keywords": ["agent", "monitor", "keyboard", "rgb", "made68", "melgeek", "hid"]
+}

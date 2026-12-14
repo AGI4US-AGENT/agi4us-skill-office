@@ -1,0 +1,21 @@
+{
+  "refresh_hz": 5.0,
+  "poll_secs": 2.0,
+  "brightness": 1.0,
+  "zone": "all",
+  "base_color": "#000000",
+  "states": {
+    "idle": { "color": "#00ff5a", "effect": "static" },
+    "running": { "color": "#00d8ff", "effect": "breath" },
+    "waiting": { "color": "#ffb300", "effect": "blink" },
+    "offline": { "color": null },
+    "done": { "color": "#00ff5a", "effect": "blink", "ttl": 10 },
+    "error": { "color": "#ff2222", "effect": "blink" }
+  },
+  "tools": {
+    "AGI4US": true,
+    "CLAUDE": true,
+    "CODEX": true
+  },
+  "override_ttl": 60
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "MSU2 Offline Album"
+  short_description: "Design and upload screen photos and GIF animations"
+  default_prompt: "Use $msu2-album to design a 160x80 offline album for my MSU2 screen."

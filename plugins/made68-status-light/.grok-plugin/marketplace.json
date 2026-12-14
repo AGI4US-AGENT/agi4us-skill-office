@@ -1,0 +1,27 @@
+{
+  "name": "made68-light",
+  "description": "Agent task-state monitors for keyboard RGB lighting",
+  "owner": {
+    "name": "made68-status-light"
+  },
+  "interface": {
+    "displayName": "MADE68 Status Light"
+  },
+  "plugins": [
+    {
+      "name": "made68-status-light",
+      "source": "./",
+      "description": "Mirrors agent task state to the MADE68 PRO keyboard RGB lighting over raw HID on Windows and Linux. A SessionStart hook launches the monitor whenever Grok Build (agi4us), Claude Code, or Codex starts.",
+      "version": "1.0.0",
+      "keywords": [
+        "agent",
+        "monitor",
+        "keyboard",
+        "rgb",
+        "made68",
+        "melgeek",
+        "hid"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "agent-screen-monitor",
+  "description": "MSU2_MINI 160x80 screen: agent status and approval reminders, plus native offline album artwork preparation and explicit programming.",
+  "version": "1.0.0",
+  "keywords": [
+    "agent",
+    "monitor",
+    "usb-screen",
+    "msu2",
+    "dashboard",
+    "usage"
+  ],
+  "skills": "./skills/"
+}

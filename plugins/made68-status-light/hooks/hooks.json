@@ -1,0 +1,104 @@
+{
+  "description": "Launch the MADE68 keyboard-light monitor on SessionStart; mirror permission prompts to the keyboard as a steady yellow backlight while the agent is blocked on the user. Commands call Python directly (python, falling back to python3 on Linux), because hosts run hook commands through different shells (cmd.exe, Git Bash, sh), where a .cmd path is not executable on every platform.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/launch.py\" || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/launch.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" set || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" set",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" set || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" set",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/state_hook.py\" clear",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}
