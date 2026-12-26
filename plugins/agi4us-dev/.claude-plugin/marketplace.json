@@ -12,8 +12,8 @@
     {
       "name": "agi4us-dev",
       "source": "./",
-      "description": "AGI4US-DEV: Gitea MCP with OAuth 2.1 + PKCE browser authorization. Open the authorization link in any browser, choose read-only and read-write scopes on the Gitea grant page, and paste the callback URL back into the client.",
-      "version": "1.0.0",
+      "description": "AGI4US-DEV: Gitea MCP with OAuth 2.1 + PKCE browser authorization. Uses a loopback callback for automatic completion when the browser and TUI are on the same machine; choose read-only and read-write scopes on the Gitea grant page, and paste the callback URL back into the client for remote sessions.",
+      "version": "1.0.1",
       "keywords": [
         "gitea",
         "mcp",

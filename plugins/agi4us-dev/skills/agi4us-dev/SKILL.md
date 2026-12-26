@@ -3,7 +3,7 @@ name: agi4us-dev
 description: 使用 AGI4US-DEV（Gitea MCP）操作 Gitea 仓库、文件、Issue、Pull Request、Release、Actions、Package、通知与组织/团队。适用于查询或修改 Gitea 上的项目与协作数据，以及通过 OAuth 2.1 + PKCE 浏览器流程完成授权。
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   visibility: public
   surface: [codex]
 ---
@@ -21,7 +21,8 @@ metadata:
 | 授权服务器 | `https://dev.agi4us.com:3433` |
 | 公开客户端 | `client_id = d0daec44-235e-4380-84e3-2fd5697f11a1`（public，无 secret） |
 | PKCE | `S256` |
-| 回调页 | `https://dev.agi4us.com:3433/oauth/mcp/callback`（手动复制回调地址） |
+| 默认回调 | `http://127.0.0.1:6274/callback`（本机回环，自动完成） |
+| 公网回调页 | `https://dev.agi4us.com:3433/oauth/mcp/callback`（备选，手动复制） |
 | 元数据 | `https://dev.agi4us.com:3433/.well-known/gitea-mcp-oauth.json` |
 | 自建方案 | `https://dev.agi4us.com:3433/AGI4US/gitea-mcp-oauth` |
 
@@ -33,9 +34,11 @@ Gitea 不支持动态客户端注册（DCR），必须使用上面已登记的 `
 1. 在 agi4us TUI 打开 `/mcps`，选中 `AGI4US-DEV`，按 `i`。
 2. 打开界面给出的授权链接（SSH 远程会话也能在任意浏览器打开）。
 3. 登录 Gitea，在授权页按类别勾选本次需要的只读 / 读写权限，点击授权。
-4. 回调页会显示 `code` 与 `state`。复制完整回调地址，粘贴回 TUI 提交。
+4. Gitea 重定向到本机回调地址 `http://127.0.0.1:6274/callback`：
+   - TUI 与浏览器在同一台电脑时，TUI 本地回调监听直接接收授权码并自动完成，无需复制粘贴。
+   - SSH 远程会话可用 `ssh -L 6274:127.0.0.1:6274 <服务器>` 转发端口后再授权；也可把地址栏里的完整回调 URL 复制回 TUI 提交。
 5. TUI 完成换取 token 与持久化：token 保存在 `~/.agi4us/mcp_credentials.json`
-   （权限 600），并带刷新 token。回调页是纯静态页面，不会转发授权码，粘贴后可关闭。
+   （权限 600），并带刷新 token。
 
 补充：
 
@@ -90,5 +93,5 @@ Gitea 不支持动态客户端注册（DCR），必须使用上面已登记的 `
 - **403 / 权限不足**：当前 token 的 scope 不含所需 `read:*` 或 `write:*`，重新授权并勾选对应范围。
 - **本机已有 TOML 配置**：`~/.agi4us/config.toml` 中 `[mcp_servers.AGI4US-DEV]` 的优先级高于插件
   `.mcp.json`；改配置后需要新会话或重启 TUI。
-- **自建 Gitea**：参照 `AGI4US/gitea-mcp-oauth` 部署授权页模板、回调页与元数据，再把
+- **自建 Gitea**：参照 `AGI4US/gitea-mcp-oauth` 部署授权页模板、回调页与元数据，登记回环回调地址，再把
   `.mcp.json` 里的 URL、`client_id`、回调地址改成自己的实例。

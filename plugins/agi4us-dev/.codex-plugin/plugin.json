@@ -1,6 +1,6 @@
 {
   "name": "agi4us-dev",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AGI4US-DEV: Gitea MCP with OAuth 2.1 + PKCE browser authorization to operate repositories, branches, files, issues, pull requests, releases, Actions, packages, notifications, and organization resources.",
   "keywords": [
     "gitea",
@@ -15,7 +15,7 @@
   "interface": {
     "displayName": "AGI4US-DEV",
     "shortDescription": "OAuth browser-authorized Gitea MCP server",
-    "longDescription": "AGI4US-DEV connects agents to the Gitea MCP endpoint at https://dev.agi4us.com:3433/mcp with OAuth 2.1 + PKCE browser authorization. Works from remote SSH sessions: open the authorization link in any browser, choose read-only and read-write scopes on the Gitea grant page, and paste the callback URL back into the TUI. Exposes tools for repositories, branches, tags, commits, files, issues, pull requests, reviews, labels, milestones, projects, releases, wiki, Actions, packages, notifications, organizations, teams, users, search, and time tracking.",
+    "longDescription": "AGI4US-DEV connects agents to the Gitea MCP endpoint at https://dev.agi4us.com:3433/mcp with OAuth 2.1 + PKCE browser authorization. It defaults to the loopback callback http://127.0.0.1:6274/callback: when the TUI and browser run on the same machine, authorization completes automatically; remote SSH sessions can forward port 6274 or paste the callback URL back into the TUI. Choose read-only and read-write scopes on the Gitea grant page. Exposes tools for repositories, branches, tags, commits, files, issues, pull requests, reviews, labels, milestones, projects, releases, wiki, Actions, packages, notifications, organizations, teams, users, search, and time tracking.",
     "category": "Developer Tools",
     "developerName": "AGI4US",
     "websiteURL": "https://agi4us.com",
