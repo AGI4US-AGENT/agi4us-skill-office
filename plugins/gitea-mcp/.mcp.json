@@ -1,0 +1,45 @@
+{
+  "mcpServers": {
+    "gitea-mcp": {
+      "type": "http",
+      "url": "https://dev.agi4us.com:3433/mcp",
+      "scopes": [
+        "read:repository",
+        "write:repository",
+        "read:issue",
+        "write:issue",
+        "read:user",
+        "write:user",
+        "read:organization",
+        "write:organization",
+        "read:notification",
+        "write:notification",
+        "read:package",
+        "write:package",
+        "read:misc",
+        "write:misc"
+      ],
+      "oauth": {
+        "client_id": "d0daec44-235e-4380-84e3-2fd5697f11a1",
+        "redirect_uri": "https://dev.agi4us.com:3433/oauth/mcp/callback",
+        "callback_url": "https://dev.agi4us.com:3433/oauth/mcp/callback",
+        "scopes": [
+          "read:repository",
+          "write:repository",
+          "read:issue",
+          "write:issue",
+          "read:user",
+          "write:user",
+          "read:organization",
+          "write:organization",
+          "read:notification",
+          "write:notification",
+          "read:package",
+          "write:package",
+          "read:misc",
+          "write:misc"
+        ]
+      }
+    }
+  }
+}

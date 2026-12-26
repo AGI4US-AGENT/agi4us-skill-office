@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gitea MCP"
+  short_description: "通过 OAuth 2.1 + PKCE 浏览器授权操作 Gitea 仓库与协作资源"
+  default_prompt: "使用 $gitea-mcp 列出 AGI4US 组织下的仓库并检查待办 Issue。"

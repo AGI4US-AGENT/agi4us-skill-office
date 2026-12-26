@@ -1,0 +1,24 @@
+{
+  "name": "gitea-mcp",
+  "description": "Gitea MCP with OAuth 2.1 + PKCE browser authorization: operate repositories, branches, files, issues, pull requests, releases, Actions, packages, notifications, and organization resources.",
+  "version": "1.0.0",
+  "keywords": [
+    "gitea",
+    "mcp",
+    "oauth",
+    "git",
+    "repositories",
+    "issues",
+    "pull-requests",
+    "agi4us"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "author": {
+    "name": "AGI4US",
+    "url": "https://agi4us.com"
+  },
+  "homepage": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office",
+  "repository": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office",
+  "license": "MIT"
+}

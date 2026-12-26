@@ -1,0 +1,34 @@
+{
+  "name": "gitea-mcp",
+  "description": "OAuth browser-authorized Gitea MCP server",
+  "owner": {
+    "name": "AGI4US",
+    "url": "https://agi4us.com"
+  },
+  "interface": {
+    "displayName": "Gitea MCP"
+  },
+  "plugins": [
+    {
+      "name": "gitea-mcp",
+      "source": "./",
+      "description": "Gitea MCP with OAuth 2.1 + PKCE browser authorization. Open the authorization link in any browser, choose read-only and read-write scopes on the Gitea grant page, and paste the callback URL back into the client.",
+      "version": "1.0.0",
+      "keywords": [
+        "gitea",
+        "mcp",
+        "oauth",
+        "git",
+        "repositories",
+        "issues",
+        "pull-requests",
+        "agi4us"
+      ],
+      "author": {
+        "name": "AGI4US",
+        "url": "https://agi4us.com"
+      },
+      "homepage": "https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office"
+    }
+  ]
+}
