@@ -1,6 +1,6 @@
 {
-  "name": "gitea-mcp",
-  "description": "Gitea MCP with OAuth 2.1 + PKCE browser authorization: operate repositories, branches, files, issues, pull requests, releases, Actions, packages, notifications, and organization resources.",
+  "name": "agi4us-dev",
+  "description": "AGI4US-DEV: Gitea MCP with OAuth 2.1 + PKCE browser authorization to operate repositories, branches, files, issues, pull requests, releases, Actions, packages, notifications, and organization resources.",
   "version": "1.0.0",
   "keywords": [
     "gitea",

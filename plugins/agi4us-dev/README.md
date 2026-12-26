@@ -1,16 +1,16 @@
-# gitea-mcp — Gitea MCP（OAuth 2.1 + PKCE 浏览器授权）
+# AGI4US-DEV — Gitea MCP（OAuth 2.1 + PKCE 浏览器授权）
 
-把 Gitea MCP 以 MCP 插件形式接入 agent：插件内置 `.mcp.json` 连接
-`https://dev.agi4us.com:3433/mcp`，使用已登记的公开 OAuth 客户端完成浏览器授权。
-SSH 远程 TUI 场景不需要本机浏览器或 loopback 回调：授权链接可在任意浏览器打开，
-完成后复制回调地址粘贴回客户端即可。
+把 Gitea MCP 以 MCP 插件形式接入 agent：插件标识为 `agi4us-dev`，内置
+`.mcp.json` 以服务器名 `AGI4US-DEV` 连接 `https://dev.agi4us.com:3433/mcp`，
+使用已登记的公开 OAuth 客户端完成浏览器授权。SSH 远程 TUI 场景不需要本机浏览器
+或 loopback 回调：授权链接可在任意浏览器打开，完成后复制回调地址粘贴回客户端即可。
 
 ## 插件内容
 
 | 文件 | 作用 |
 |---|---|
-| `.mcp.json` | `gitea-mcp` HTTP MCP 服务器、公开 `client_id`、回调地址与 14 个细粒度 scope |
-| `skills/gitea-mcp/SKILL.md` | 技能说明：授权流程、scope 含义、常用工具与排错 |
+| `.mcp.json` | `AGI4US-DEV` HTTP MCP 服务器、公开 `client_id`、回调地址与 14 个细粒度 scope |
+| `skills/agi4us-dev/SKILL.md` | 技能说明：授权流程、scope 含义、常用工具与排错 |
 | `.codex-plugin/plugin.json` | Codex 插件清单（`skills` 与 `mcpServers` 指向插件内文件） |
 | `.claude-plugin/plugin.json` | Claude Code 插件清单 |
 | `.claude-plugin/marketplace.json` | 从插件目录直接安装的 marketplace 索引 |
@@ -18,26 +18,27 @@ SSH 远程 TUI 场景不需要本机浏览器或 loopback 回调：授权链接�
 
 ## 安装
 
+插件标识按插件规范为小写 `agi4us-dev`，展示名与 MCP 服务器名为 `AGI4US-DEV`。
 在 agi4us / Grok Build 中（`agi4us-skill-office` 市场已添加时可直接安装）：
 
 ```bash
 agi4us plugin marketplace add https://dev.agi4us.com:3433/AGI4US/agi4us-skill-office.git
 agi4us plugin marketplace update agi4us-skill-office
-agi4us plugin install gitea-mcp --trust
+agi4us plugin install agi4us-dev --trust
 ```
 
-其他客户端沿用仓库的安装方式，把 `plugins/gitea-mcp` 复制到对应插件目录：
+其他客户端沿用仓库的安装方式，把 `plugins/agi4us-dev` 复制到对应插件目录：
 
 ```bash
-cp -r agi4us-skill-office/plugins/gitea-mcp ~/.codex/plugins/
+cp -r agi4us-skill-office/plugins/agi4us-dev ~/.codex/plugins/
 ```
 
-安装后 `/mcps` 中会出现 `gitea-mcp`；本机已有 `[mcp_servers.gitea-mcp]` TOML
+安装后 `/mcps` 中会出现 `AGI4US-DEV`；本机已有 `[mcp_servers.AGI4US-DEV]` TOML
 配置时仍以 TOML 为准。
 
 ## 授权流程
 
-1. 在 agi4us TUI 打开 `/mcps`，选中 `gitea-mcp`，按 `i` 生成授权链接。
+1. 在 agi4us TUI 打开 `/mcps`，选中 `AGI4US-DEV`，按 `i` 生成授权链接。
 2. 在任意浏览器打开链接，登录 Gitea。
 3. 在授权页按类别勾选本次需要的只读 / 读写权限（默认全选），点击授权。
 4. 回调页显示 `code` 与 `state`，复制完整回调地址，粘贴回 TUI 提交。
@@ -51,11 +52,11 @@ cp -r agi4us-skill-office/plugins/gitea-mcp ~/.codex/plugins/
 `.mcp.json` 等价于以下 TOML 配置：
 
 ```toml
-[mcp_servers.gitea-mcp]
+[mcp_servers.AGI4US-DEV]
 url = "https://dev.agi4us.com:3433/mcp"
 enabled = true
 
-[mcp_servers.gitea-mcp.oauth]
+[mcp_servers.AGI4US-DEV.oauth]
 client_id = "d0daec44-235e-4380-84e3-2fd5697f11a1"
 redirect_uri = "https://dev.agi4us.com:3433/oauth/mcp/callback"
 scopes = [
@@ -96,7 +97,7 @@ scopes = [
 
 MCP 端共 48 个工具，覆盖仓库、分支、标签、提交、文件、Issue、Pull Request 与
 review、标签、里程碑、项目、Release、Wiki、Actions、Package、通知、组织与团队、
-用户、搜索和时间追踪。常用调用与排错见 `skills/gitea-mcp/SKILL.md`。
+用户、搜索和时间追踪。常用调用与排错见 `skills/agi4us-dev/SKILL.md`。
 
 ## 自建 Gitea
 

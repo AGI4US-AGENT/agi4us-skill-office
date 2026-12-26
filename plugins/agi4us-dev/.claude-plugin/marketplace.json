@@ -1,18 +1,18 @@
 {
-  "name": "gitea-mcp",
-  "description": "OAuth browser-authorized Gitea MCP server",
+  "name": "agi4us-dev",
+  "description": "AGI4US-DEV: OAuth browser-authorized Gitea MCP server",
   "owner": {
     "name": "AGI4US",
     "url": "https://agi4us.com"
   },
   "interface": {
-    "displayName": "Gitea MCP"
+    "displayName": "AGI4US-DEV"
   },
   "plugins": [
     {
-      "name": "gitea-mcp",
+      "name": "agi4us-dev",
       "source": "./",
-      "description": "Gitea MCP with OAuth 2.1 + PKCE browser authorization. Open the authorization link in any browser, choose read-only and read-write scopes on the Gitea grant page, and paste the callback URL back into the client.",
+      "description": "AGI4US-DEV: Gitea MCP with OAuth 2.1 + PKCE browser authorization. Open the authorization link in any browser, choose read-only and read-write scopes on the Gitea grant page, and paste the callback URL back into the client.",
       "version": "1.0.0",
       "keywords": [
         "gitea",

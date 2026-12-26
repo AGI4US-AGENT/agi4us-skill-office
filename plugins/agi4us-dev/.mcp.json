@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "gitea-mcp": {
+    "AGI4US-DEV": {
       "type": "http",
       "url": "https://dev.agi4us.com:3433/mcp",
       "scopes": [

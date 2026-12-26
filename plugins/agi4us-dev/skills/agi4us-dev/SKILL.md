@@ -1,6 +1,6 @@
 ---
-name: gitea-mcp
-description: 使用 Gitea MCP 操作 Gitea 仓库、文件、Issue、Pull Request、Release、Actions、Package、通知与组织/团队。适用于查询或修改 Gitea 上的项目与协作数据，以及通过 OAuth 2.1 + PKCE 浏览器流程完成授权。
+name: agi4us-dev
+description: 使用 AGI4US-DEV（Gitea MCP）操作 Gitea 仓库、文件、Issue、Pull Request、Release、Actions、Package、通知与组织/团队。适用于查询或修改 Gitea 上的项目与协作数据，以及通过 OAuth 2.1 + PKCE 浏览器流程完成授权。
 license: MIT
 metadata:
   version: 1.0.0
@@ -8,13 +8,15 @@ metadata:
   surface: [codex]
 ---
 
-# Gitea MCP
+# AGI4US-DEV（Gitea MCP）
 
-插件内置 `gitea-mcp` MCP 服务器与 OAuth 2.1 + PKCE 公开客户端，安装后即可在
-agi4us / Grok Build / Claude Code / Codex 中使用 Gitea 的仓库与协作能力。
+插件（标识 `agi4us-dev`）内置名为 `AGI4US-DEV` 的 MCP 服务器与 OAuth 2.1 + PKCE
+公开客户端，安装后即可在 agi4us / Grok Build / Claude Code / Codex 中使用 Gitea
+的仓库与协作能力。
 
 | 项目 | 值 |
 | --- | --- |
+| MCP 服务器名 | `AGI4US-DEV` |
 | MCP 端点 | `https://dev.agi4us.com:3433/mcp` |
 | 授权服务器 | `https://dev.agi4us.com:3433` |
 | 公开客户端 | `client_id = d0daec44-235e-4380-84e3-2fd5697f11a1`（public，无 secret） |
@@ -28,7 +30,7 @@ agi4us / Grok Build / Claude Code / Codex 中使用 Gitea 的仓库与协作能�
 Gitea 不支持动态客户端注册（DCR），必须使用上面已登记的 `client_id`；
 `.mcp.json` 已经写好授权参数，直接触发授权即可。
 
-1. 在 agi4us TUI 打开 `/mcps`，选中 `gitea-mcp`，按 `i`。
+1. 在 agi4us TUI 打开 `/mcps`，选中 `AGI4US-DEV`，按 `i`。
 2. 打开界面给出的授权链接（SSH 远程会话也能在任意浏览器打开）。
 3. 登录 Gitea，在授权页按类别勾选本次需要的只读 / 读写权限，点击授权。
 4. 回调页会显示 `code` 与 `state`。复制完整回调地址，粘贴回 TUI 提交。
@@ -38,8 +40,8 @@ Gitea 不支持动态客户端注册（DCR），必须使用上面已登记的 `
 补充：
 
 - 已经授权时按 `i` 可能先尝试刷新 token；清空本机 token 后需要重启 TUI 才会重新走浏览器授权。
-- 其他客户端若不识别 `.mcp.json` 的 `oauth` 块，可把 `client_id`、`redirect_uri`
-  与 `scopes` 写进客户端自己的 MCP/OAuth 配置，字段含义见本插件 `README.md`。
+- 其他客户端若不识别 `.mcp.json` 的 `oauth` 块，可把服务器名 `AGI4US-DEV`、`client_id`、
+  `redirect_uri` 与 `scopes` 写进客户端自己的 MCP/OAuth 配置，字段含义见本插件 `README.md`。
 - 不要将 token、回调页里的 code 或本机凭据文件内容写入仓库、Issue 或聊天。
 
 ## 授权范围
@@ -83,10 +85,10 @@ Gitea 不支持动态客户端注册（DCR），必须使用上面已登记的 `
 
 ## 排错
 
-- **401 / 未授权**：token 缺失、过期或已撤销。到 `/mcps` 选中 `gitea-mcp` 按 `i` 重新授权；
+- **401 / 未授权**：token 缺失、过期或已撤销。到 `/mcps` 选中 `AGI4US-DEV` 按 `i` 重新授权；
   如刚删除本机 token，先退出并重启 TUI。
 - **403 / 权限不足**：当前 token 的 scope 不含所需 `read:*` 或 `write:*`，重新授权并勾选对应范围。
-- **本机已有 TOML 配置**：`~/.agi4us/config.toml` 中 `[mcp_servers.gitea-mcp]` 的优先级高于插件
+- **本机已有 TOML 配置**：`~/.agi4us/config.toml` 中 `[mcp_servers.AGI4US-DEV]` 的优先级高于插件
   `.mcp.json`；改配置后需要新会话或重启 TUI。
 - **自建 Gitea**：参照 `AGI4US/gitea-mcp-oauth` 部署授权页模板、回调页与元数据，再把
   `.mcp.json` 里的 URL、`client_id`、回调地址改成自己的实例。

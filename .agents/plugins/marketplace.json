@@ -51,10 +51,10 @@
       }
     },
     {
-      "name": "gitea-mcp",
+      "name": "agi4us-dev",
       "source": {
         "source": "local",
-        "path": "./plugins/gitea-mcp"
+        "path": "./plugins/agi4us-dev"
       },
       "policy": {
         "installation": "AVAILABLE",
