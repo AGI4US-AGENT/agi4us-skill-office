@@ -12,13 +12,28 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import threading
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 TTL_SECS = 60
 STALE_SECS = 30 * 60
+
+
+def _expires_ts(entry: dict) -> float:
+    """expires_at from auth.json as epoch seconds (0 when absent/unparsed)."""
+    s = str(entry.get("expires_at") or "")
+    if not s:
+        return 0.0
+    # trim sub-microsecond digits for old fromisoformat implementations
+    s = re.sub(r"(\.\d{6})\d+", r"\1", s).replace("Z", "+00:00")
+    try:
+        return datetime.fromisoformat(s).timestamp()
+    except Exception:
+        return 0.0
 
 
 class Billing:
@@ -29,20 +44,32 @@ class Billing:
         self._last_try: float = 0.0
         self._worker = None
         self._worker_lock = threading.Lock()
+        self._good_origin: str | None = None
 
     # ---- auth / url ------------------------------------------------------
 
-    def _credentials(self) -> tuple[str, str] | None:
-        """(origin, bearer key) from auth.json — first agi4us-tui entry."""
+    def _credentials(self) -> list[tuple[str, str]]:
+        """(origin, bearer key) candidates from auth.json, best first.
+
+        Multiple agi4us-tui logins can coexist (one per origin); a stale or
+        expired entry must not shadow the active one, so unexpired entries
+        are tried first, then newest expiry, then the last origin that worked.
+        """
         try:
             a = json.loads((self.home / "auth.json").read_text(encoding="utf-8"))
         except Exception:
-            return None
+            return []
+        now = time.time()
+        cands = []
         for k, v in a.items():
-            if "::agi4us-tui" in k and isinstance(v, dict) and v.get("key"):
-                origin = k.split("::", 1)[0]
-                return origin, v["key"]
-        return None
+            if "::agi4us-tui" not in k or not isinstance(v, dict) or not v.get("key"):
+                continue
+            origin = k.split("::", 1)[0]
+            exp = _expires_ts(v)
+            cands.append((origin == self._good_origin, exp > now, exp,
+                          origin, v["key"]))
+        cands.sort(reverse=True)
+        return [(origin, key) for _, _, _, origin, key in cands]
 
     # ---- polling ---------------------------------------------------------
 
@@ -64,24 +91,27 @@ class Billing:
         self._last_try = now
         if now - self.fetched_at < TTL_SECS and self.data is not None:
             return
-        cred = self._credentials()
-        if cred is None:
+        creds = self._credentials()
+        if not creds:
             return
-        origin, key = cred
-        url = origin.rstrip("/") + "/api/v1/credits/me"
-        req = urllib.request.Request(url, headers={
-            "Authorization": "Bearer " + key,
-            "Accept": "application/json",
-        })
-        try:
-            with urllib.request.urlopen(req, timeout=10) as r:
-                o = json.loads(r.read().decode("utf-8", "replace"))
-            if isinstance(o, dict) and "spent_yuan" in o:
-                self.data = o
-                self.fetched_at = now
-        except Exception:
-            if self.data is not None and now - self.fetched_at > STALE_SECS:
-                self.data = None  # too stale to show
+        for origin, key in creds:
+            url = origin.rstrip("/") + "/api/v1/credits/me"
+            req = urllib.request.Request(url, headers={
+                "Authorization": "Bearer " + key,
+                "Accept": "application/json",
+            })
+            try:
+                with urllib.request.urlopen(req, timeout=10) as r:
+                    o = json.loads(r.read().decode("utf-8", "replace"))
+                if isinstance(o, dict) and "spent_yuan" in o:
+                    self.data = o
+                    self.fetched_at = now
+                    self._good_origin = origin
+                    return
+            except Exception:
+                continue
+        if self.data is not None and now - self.fetched_at > STALE_SECS:
+            self.data = None  # too stale to show
 
     # ---- display ---------------------------------------------------------
 
