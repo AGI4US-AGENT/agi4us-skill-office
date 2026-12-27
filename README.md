@@ -133,6 +133,13 @@ $EDITOR plugins/$NEW/skills/$NEW/agents/openai.yaml
 ## 版本与提交
 
 - `plugin.json` 的 `version` 按 semver 走：用法不兼容升 MAJOR，新增能力升 MINOR，文档修正升 PATCH。
+- 任何影响已发布插件的改动（代码修复、行为调整、清单变更）都必须同步升级该插件的 `version`，并与改动一起提交；不允许只改代码不升版号。
+- 插件版本号需在所有清单位置保持同步：
+  - `plugins/<name>/.codex-plugin/plugin.json`
+  - `plugins/<name>/.claude-plugin/plugin.json`
+  - `plugins/<name>/.claude-plugin/marketplace.json`
+  - `plugins/<name>/.grok-plugin/marketplace.json`
+  - `.agents/plugins/marketplace.json` 中该插件的条目
 - 关键依赖版本锁必须写进 `SKILL.md`，并说明为什么锁（例：Playwright 协议 minor 不匹配会 428）。
 - commit message 带范围：`skill(camoufox-cli): 修正 ref 别名重定位的 fallback`。
 - 新增插件时同时更新 README 的「当前收录」表。
