@@ -1,4 +1,4 @@
 interface:
-  display_name: "MSU2 Offline Album"
-  short_description: "Design and upload screen photos and GIF animations"
-  default_prompt: "Use $msu2-album to design a 160x80 offline album for my MSU2 screen."
+  display_name: "MSU2 Offline Album & Themes"
+  short_description: "Design/upload screen albums and install bundled themes"
+  default_prompt: "Use $msu2-album to list the bundled MSU2 themes (caishen, newyear-2027), offer to install one, or design a new 160x80 offline album."

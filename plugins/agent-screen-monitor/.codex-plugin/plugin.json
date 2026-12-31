@@ -1,6 +1,6 @@
 {
   "name": "agent-screen-monitor",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "MSU2_MINI 160x80 screen: agent status and approval reminders, plus native offline album artwork preparation and explicit programming.",
   "keywords": [
     "agent",
@@ -13,7 +13,7 @@
   "interface": {
     "displayName": "Agent Screen Monitor",
     "shortDescription": "MSU2_MINI USB mini-screen agent dashboard",
-    "longDescription": "Watches Codex, Claude Code, and Grok Build (agi4us) session logs and mirrors a 160x80 status dashboard to an MSU2_MINI programmable USB mini-screen over the vendor serial protocol. Shows which agent is running, its state (running / waiting for you / idle), today's token usage, subscription usage, and a clock screensaver when everything is idle. A SessionStart hook launches the dashboard automatically; a single-instance lock keeps one dashboard across all three tools. Includes a native 160x80 offline-album design and programming skill.",
+    "longDescription": "Watches Codex, Claude Code, and Grok Build (agi4us) session logs and mirrors a 160x80 status dashboard to an MSU2_MINI programmable USB mini-screen over the vendor serial protocol. Shows which agent is running, its state (running / waiting for you / idle), today's token usage, subscription usage, and a clock screensaver when everything is idle. A SessionStart hook launches the dashboard automatically; a single-instance lock keeps one dashboard across all three tools. Includes a native 160x80 offline-album design and programming skill with bundled ready-to-install themes (caishen, newyear-2027).",
     "category": "Engineering",
     "developerName": "AGI4US",
     "websiteURL": "https://agi4us.com",

@@ -1,7 +1,7 @@
 {
   "name": "agent-screen-monitor",
-  "description": "MSU2_MINI 160x80 screen: agent status and approval reminders, plus native offline album artwork preparation and explicit programming.",
-  "version": "1.0.1",
+  "description": "MSU2_MINI 160x80 screen: agent status and approval reminders, plus native offline album artwork preparation, explicit programming, and bundled ready-to-install themes (caishen 财神, newyear-2027 2027 新年).",
+  "version": "1.1.0",
   "keywords": [
     "agent",
     "monitor",

@@ -12,8 +12,8 @@
     {
       "name": "agent-screen-monitor",
       "source": "./",
-      "description": "Mirrors agent task state and subscription usage to an MSU2_MINI programmable USB mini-screen (160x80) on Windows and Linux. A SessionStart hook launches the dashboard whenever Grok Build (agi4us), Claude Code, or Codex starts.",
-      "version": "1.0.1",
+      "description": "Mirrors agent task state and subscription usage to an MSU2_MINI programmable USB mini-screen (160x80) on Windows and Linux. A SessionStart hook launches the dashboard whenever Grok Build (agi4us), Claude Code, or Codex starts. Ships ready-to-install offline album themes: caishen 财神 and newyear-2027 2027 新年.",
+      "version": "1.1.0",
       "keywords": [
         "agent",
         "monitor",

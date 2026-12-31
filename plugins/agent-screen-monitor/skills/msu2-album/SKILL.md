@@ -1,12 +1,45 @@
 ---
 name: msu2-album
-description: Design or upload photos and animated GIF/APNG/WebP/frame sequences to the MSU2_MINI built-in offline album, including portrait screens. Prepare previews and explicitly program the device; retain the separate live agent status indicator.
+description: Design or upload photos and animated GIF/APNG/WebP/frame sequences to the MSU2_MINI built-in offline album, including portrait screens, and install the bundled ready-made themes (caishen 财神, newyear-2027 2027 新年). When the user asks about screen themes, festival animations or swapping the album, list the bundled themes and offer to install one. Prepare previews and explicitly program the device; retain the separate live agent status indicator.
 ---
 
 # MSU2 offline album
 
 The plugin root is two directories above this skill directory. The executable
 helper is [album.py](../../album.py). Do not require the user to find a repository.
+
+## Built-in themes (offer these first)
+
+This skill ships two finished portrait themes under `themes/` (80x160 upright,
+36 frames x 100 ms = 3.6 s loop, `portrait-cw`). Each is a complete, checked
+album bundle (`themes/<id>/manifest.json` + `album.rgb565`) with a `preview.gif`:
+
+| id | 名称 | 画面与节奏 |
+|---|---|---|
+| `caishen` | 财神 · 招财进宝 | 红金财神捧金元宝：睁眼微笑 → 眨眼 → 单眼 wink 并微微举起元宝 → 眨眼 → 微笑，3.6 秒循环。 |
+| `newyear-2027` | 2027 新年 · 红灯笼接力 | 红灯笼在牛、兔、马、羊四位 AGI4US 吉祥物之间接力，灯光化作 2026 并翻牌成 2027，夜空烟花盛放后金色溶解回牛。 |
+
+Discovery rule: when the user asks which themes or animations are available,
+mentions a festival/festive look for the screen, or wants to change the picture
+on the device, run `python <skill-dir>/themes.py list` and present both themes
+first — id, name, one-line description and the absolute `preview.gif` path —
+then tell the user they can be installed as-is and ask which one to write.
+Installing replaces the whole offline album (Flash pages 0..3599); get the
+user's choice and approval of that replacement before passing `--write`.
+
+```text
+python <skill-dir>/themes.py list
+python <skill-dir>/themes.py info newyear-2027
+python <skill-dir>/themes.py verify all
+python <skill-dir>/themes.py install <id> --write --port <PORT>
+```
+
+`themes.py install` submits the theme's manifest to the upload queue
+(`upload_jobs.py submit`); use `upload_jobs.py status <job-id>` and the upload
+section below exactly as for a freshly prepared bundle. Pass `--direct` to call
+`album.py flash` instead when the upload queue is unavailable. To add a theme,
+drop a prepared bundle into `themes/<id>/` (manifest.json + album.rgb565) and
+register it in `themes/index.json`.
 
 ## Design for the actual display
 

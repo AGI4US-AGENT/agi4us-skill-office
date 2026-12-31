@@ -35,8 +35,27 @@ AGI4US 的 Codex 插件与技能集合。结构对齐 `AGI4US/openai-plugins`：
 |---|---|---|---|
 | `camoufox-cli` | `camoufox-cli` | 用 Camoufox（Firefox 反检测内核）驱动 playwright-cli，抓强反爬站点 | `camoufox` 0.5.9、`@playwright/cli@0.1.22`（锁版本）、`maxminddb` + geoip mmdb |
 | `made68-status-light` | —（hooks + 监视器） | 把 MADE68 PRO 键盘 RGB 灯变成 agent 任务状态灯（Windows / Linux） | `hidapi`（Windows 自动 pip 安装；Linux 用 `python3-hid`） |
-| `agent-screen-monitor` | `msu2-album` | 把任务状态、审批提醒和用量显示到 MSU2_MINI 160×80 USB 小屏，并支持离线相册编排（Windows / Linux） | `pyserial`、`Pillow`（Windows 自动 pip 安装；Linux 用 `python3-serial`、`python3-pil`） |
+| `agent-screen-monitor` | `msu2-album` | 把任务状态、审批提醒和用量显示到 MSU2_MINI 160×80 USB 小屏，并支持离线相册编排（Windows / Linux）；技能内置「财神」「2027 新年」两套可直接安装的竖版主题 | `pyserial`、`Pillow`（Windows 自动 pip 安装；Linux 用 `python3-serial`、`python3-pil`） |
 | `agi4us-dev` | `agi4us-dev` | `AGI4US-DEV`：通过 OAuth 2.1 + PKCE 浏览器授权使用 Gitea MCP，操作仓库、文件、Issue、PR、Release、Actions 与组织资源 | Gitea 公开 OAuth 客户端 `gitea-mcp-remote`；自建部署见 `AGI4US/gitea-mcp-oauth` |
+
+### agent-screen-monitor 内置主题
+
+`plugins/agent-screen-monitor/skills/msu2-album/themes/` 带两套完整的离线相册包（80×160 竖置，
+36 帧 × 100 ms = 3.6 秒循环，`portrait-cw`），技能说明要求代理在用户询问主题或想换屏幕图案时
+默认列出并提示可以安装：
+
+| id | 名称 | 预览 |
+|---|---|---|
+| `caishen` | 财神 · 招财进宝 | `themes/caishen/preview.gif` |
+| `newyear-2027` | 2027 新年 · 红灯笼接力 | `themes/newyear-2027/preview.gif` |
+
+```bash
+python plugins/agent-screen-monitor/skills/msu2-album/themes.py list
+python plugins/agent-screen-monitor/skills/msu2-album/themes.py install newyear-2027 --write --port COM4
+```
+
+写入会替换整段离线相册（Flash 页 0..3599），具体校验、下载队列与恢复说明见
+`skills/msu2-album/SKILL.md` 与 `themes/README.md`。
 
 ### camoufox-cli 自带脚本
 
